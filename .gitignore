@@ -3,6 +3,7 @@ data/
 my-redis/
 *.go
 .env
+*.png
 
 # Added by cargo
 
