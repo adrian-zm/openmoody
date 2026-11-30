@@ -4,6 +4,7 @@ my-redis/
 *.go
 .env
 *.png
+docs/
 
 # Added by cargo
 
