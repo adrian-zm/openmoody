@@ -12,6 +12,7 @@ struct AppState {
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    dotenvy::dotenv().ok();
     let db = db::connectdb().await?;
     let state = AppState { db };
     let app = axum::Router::new()
