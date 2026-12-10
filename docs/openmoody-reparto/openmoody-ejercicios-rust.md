@@ -26,7 +26,18 @@ Para todos los ejercicios:
 | `base64` 0.23 y `subtle` 2 | Basic Auth | 10 |
 | `zip` 9 (sin features por defecto, con `deflate-flate2-zlib-rs`) | exportar | 11 |
 
-Quién hace cada ejercicio está en `docs/openmoody-reparto/reparto.typ`: el 3, 4, 5, 7 y 11 son de Javi. Antes del 4, Javi y David escriben juntos, sin implementarlos, `AppError`, `Role`, `Access`, `Item`, `hub::Evento` y las firmas de `hub::publish` y `preview::spawn`. Las dos funciones de David se dejan vacías (no con `todo!()`), porque Javi las llama desde el 5.
+Quién hace cada ejercicio está en `docs/openmoody-reparto/reparto.typ`: el 3, 4, 5, 7 y 11 son de Javi. Antes del 4, Javi escribe y David revisa, sin implementarlos, `AppError`, `Role`, `Access`, `Item`, `hub::Evento` y las firmas de `hub::publish` y `preview::spawn`. Las dos funciones de David se dejan vacías (no con `todo!()`), porque Javi las llama desde el 5. Mientras Javi hace el 4, David hace el 8 con rutas provisionales (el `board_id` en la URL, sin token, y un POST de prueba que publica en el hub); cuando llegan el 4 y el 5, se cambian por `Access` y por las llamadas a `publish`.
+
+### Tipos compartidos (decidido el 2026-12-10)
+
+- `Role`: `View`, `Edit`, `Admin`, en ese orden. El mismo texto en minúsculas (`view`, `edit`, `admin`) en la base de datos, en la URL `/links/{role}` y en el JSON.
+- `Access { board_id: i64, role: Role }`: el parámetro de ruta se llama `{token}` en todas las rutas. La búsqueda va en `access_for(&AppState, &str) -> Result<Access, AppError>` desde el 4; el extractor solo saca el token y la llama. Token desconocido: `NotFound`. El rol mínimo lo comprueba cada handler con `>=`.
+- `AppError`: para empezar, `NotFound` (404), `Forbidden` (403), `BadRequest` (400) e `Internal` (500, con `From<sqlx::Error>`). El 404 se decide a mano: `fetch_optional` y `None` → `NotFound`; `RowNotFound` no se convierte solo. El cuerpo es JSON `{"error": "..."}` (formato que tiene que aceptar Adrián); el 500 escribe el error en el log y no manda el texto de sqlx. Cada uno añade sus variantes al llegar: 413 y 415 (Javi, 7), 401, 429 y 507 (David, 10).
+- `Item`: `id`, `kind`, `content`, `author`, `title`, `image`; los tres últimos `Option<String>`, y `title` e `image` desde el 5 aunque no se rellenen hasta el 9. `kind` es el `Kind` de `detect.rs` (serde y sqlx en minúsculas, igual que el `CHECK`), y en el JSON se llama `type`. Sin `board_id`, `size_bytes` ni `created_at`. Con `Clone`.
+- `hub::Evento`: `Add(Item)`, `Upd(Item)`, `Del(i64)`, `Gone`, con `Clone`. En el SSE: `add` y `upd` con el item en JSON, `del` con el id y `gone` sin datos.
+- `hub::publish(&AppState, board_id: i64, ev: Evento)` y `preview::spawn(&AppState, board_id: i64, item_id: i64, url: String)`: ninguna es `async` ni devuelve nada; `spawn` clona el estado por dentro. Se llaman después de confirmar la escritura, nunca dentro de una transacción.
+- `AppState { db, hub }` sigue en `main.rs`; el tipo del hub está en `hub.rs`. David añade el cliente de `reqwest` (9) y el limitador (10).
+- Ficheros: `error.rs` común; `access.rs` (`Role`, `Access`, `access_for`) e `items.rs` (`Item`) de Javi; `hub.rs`, `preview.rs` y `detect.rs` de David.
 
 ---
 
