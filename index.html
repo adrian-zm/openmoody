@@ -3,19 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paste anything.</title>
+    <title>openMoody.</title>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
+    <header class="topBar">
+        
+        <span class="logo kobata">openMoody.</span>
+    
+        <nav>
+            <details class="menu">
+                <summary aria-label="Menú">o</summary>
+                <ul>
+                    <li><button id="deleteDb" class="deleteDbBtn departure">Delete database.</button></li>
+                </ul>
+            </details>
+        </nav>
+
+    </header>
+
 
     <main id="board-container" class="board-grid">
     </main>
-
-    <footer>
-        <p>Moodbard.</p>
-        <button id="deleteDb">Delete database.</button>
-        <p>CTRL+V</p>
-    </footer>
 
     <script type="module" src="js/main.js"></script>
 

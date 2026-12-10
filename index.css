@@ -1,3 +1,13 @@
+@font-face {
+  font-family: Kobata;
+  src: url(fonts/Kobata-Regular.woff2);
+}
+
+@font-face {
+  font-family: Departure;
+  src: url(fonts/DepartureMono-Regular.woff2);
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -5,7 +15,7 @@
 }
 
 :root {
-    --bg: rgb(15,15,15);
+    --bg: rgb(238, 247, 255);
     --sec: rgb(255,255,255);
     --text: rgb(15,15,15);
 }
@@ -17,6 +27,18 @@ html, body {
     display: flex;
     flex-direction: column;
 }
+
+body {
+  background-size: 25px 25px;
+  background-image: conic-gradient(
+    #FFFFFF 90deg,
+    #FFFFFF 90deg 180deg,
+    #FFFFFF 180deg 270deg,
+    #f8f8f8 270deg
+  );
+}
+
+/* LA PIZARRA (TEMPRANA) */
 
 .board-grid {
     display: flex;
@@ -32,13 +54,15 @@ html, body {
 .board-item {
     flex: 1 1 40%;
     min-height: 0;
-    min-height: 0;
     background: #1e1e1e;
     border-radius: 8px;
-    overflow: hidden;   
+    overflow: hidden;
     display: flex;
     flex-direction: column;
 }
+
+/* VISUALES DE LOS IFRAMES (TEMPRANA) */
+
 
 .card-img {
     height: 100%;
@@ -66,17 +90,116 @@ html, body {
     color: var(--sec);
 }
 
+/* HEADER Y EL LOGO */
 
 
-footer {
-    z-index: 100;
+header {
+    position: fixed;
     display: flex;
-    width: 100%;
-    padding: 1rem;
-    font-size: 2rem;
     justify-content: space-between;
-    background-color: var(--sec);
-    color: var(--text);
-    flex-shrink: 0;
+}
 
+.logo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 1rem;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* FUENTES Y TEXTO */
+
+.kobata {
+    font-size: 2rem;
+    font-family: 'Kobata', 'Serif';
+}
+
+.departure {
+    font-family: 'Departure', 'Mono';
+}
+
+p {
+    font-family: 'Departure', 'Mono';
+}
+
+/* MENU Y LOS BOTONES DE DENTRO */
+
+.menu {
+    position: fixed;
+    top: 1.7rem;
+    right: 1rem;
+    z-index: 200;
+    font-family: 'Departure', monospace;
+}
+
+.menu summary {
+    list-style: none;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sec);
+    color: var(--text);
+    border: 2px solid var(--text);
+    box-shadow: 3px 3px 0px var(--text);
+    user-select: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu summary:active,
+.menu[open] summary {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--text);
+    background: var(--text);
+    color: var(--sec);
+}
+
+.menu ul {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    list-style: none;
+    background: var(--sec);
+    border: 2px solid var(--text);
+    box-shadow: 4px 4px 0px var(--text);
+    padding: 0.5rem;
+    min-width: 160px;
+}
+
+.menu .deleteDbBtn {
+    margin: 0;
+    width: 100%;
+    height: auto;
+    padding: 0.6rem;
+    cursor: pointer;
+    border: 2px solid var(--text);
+    box-shadow: 2px 2px 0px var(--text);
+    transition: all 0.1s ease;
+}
+
+.menu .deleteDbBtn:hover {
+    background: blue;
+    color: var(--sec);
+}
+
+.deleteDbBtn {
+    display: block;
+    margin: 1rem;
+    background: white;
+    border: solid black 2px;
+    border-radius: 2px;
+    width: 100px;
+    height: 50px;
+    font-size: 0.7rem;
+}
+
+.deleteDbBtn:hover {
+    color: blue;
 }
